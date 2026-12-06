@@ -1,5 +1,6 @@
 
 import pygame
+import math
 
 pygame.init()
 
@@ -107,22 +108,20 @@ while running:
                         rect,
                         3
                     )
-
+                
+                
                 elif tool == "Circle":
-                    radius = int(
-                        ((end_pos[0] - start_pos[0]) ** 2 +
-                         (end_pos[1] - start_pos[1]) ** 2) ** 0.5
-                    )
+                    diameter = int(math.hypot(
+                        end_pos[0] - start_pos[0],
+                        end_pos[1] - start_pos[1] ))
+                    radius = diameter // 2
+                    center_x = (start_pos[0] + end_pos[0]) // 2
+                    center_y = (start_pos[1] + end_pos[1]) // 2
+                    pygame.draw.circle(canvas, current_color, (center_x, center_y), radius)
 
-                    pygame.draw.circle(
-                        canvas,
-                        current_color,
-                        start_pos,
-                        radius,
-                        3
-                    )
 
-                drawing = False
+
+            
 
     screen.fill(WHITE)
 

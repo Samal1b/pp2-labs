@@ -11,10 +11,10 @@ pygame.display.set_caption("Music Player")
 background = pygame.image.load("./images/background.jpg")
 
 songs = os.listdir("./tracks")
-songs = [song for song in songs if song.lower().endswith((".mp3", ".wav", ".ogg"))]
+songs = [song for song in songs if song.lower().endswith((".mp3", ".wav"))]
 songs.sort()
 
-print(songs)
+
 
 playingMusic = False
 index = 0
@@ -68,11 +68,14 @@ while not done:
         track_name = songs[index]
 
         track_text = font.render(
-            "Current track: " + track_name,
+            "Current track: " + track_name, 
             True,
-            (255, 255, 255)
-        )
-
+            (255, 255, 255))  
+        track_text2 = font.render ("All tracks:",
+                                   os.listdir("./tracks"),
+                                              True,
+                                              (255,255,255))
+        screen.blit(track_text2, (50, 50))
         screen.blit(track_text, (20, 20))
 
         current_time = pygame.mixer.music.get_pos() // 1000
@@ -87,6 +90,8 @@ while not done:
         )
 
         screen.blit(time_text, (20, 60))
+
+    
 
     else:
         no_music = font.render(

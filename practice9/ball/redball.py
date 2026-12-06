@@ -23,6 +23,15 @@ while not done:
                 x += 20
             elif event.key == pygame.K_DOWN:
                 y += 20
+
+            if x < 25:
+                x = 25
+            if x > 775:
+                x = 775
+            if y < 25:
+                y = 25
+            if y > 575:
+                y = 575
     pygame.display.update()
     
 pygame.quit()

@@ -1,4 +1,4 @@
-
+import os
 import pygame
 import math
 from datetime import datetime
@@ -170,15 +170,21 @@ while running:
 
                 elif event.key == pygame.K_3:
                     brush_size = 10
+                elif event.key == pygame.K_c:
+                    canvas.fill(WHITE)
+                
 
-                elif event.key == pygame.K_s and (
-                    pygame.key.get_mods() & pygame.KMOD_CTRL
-                ):
-                    filename = datetime.now().strftime(
-                        "drawing_%Y%m%d_%H%M%S.png"
-                    )
-                    pygame.image.save(canvas, filename)
-                    print("Saved:", filename)
+                                
+                os.makedirs("saves", exist_ok=True)
+
+                filename = datetime.now().strftime(
+                    "saves/drawing_%Y%m%d_%H%M%S.png"
+                )
+                pygame.image.save(canvas, filename)
+                print("Saved:", filename)
+
+                pygame.image.load(canvas,filename)
+                print("saved:", filename)
 
         elif event.type == pygame.MOUSEBUTTONDOWN:
 

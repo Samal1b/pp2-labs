@@ -15,17 +15,11 @@ done = False
 rect1 = clock_image.get_rect()
 rect1.center = screen.get_rect().center
 
-#rect2 = sec_hand_image.get_rect()
-#rect2.center = screen.get_rect().center
-
-#rect3 = min_hand_image.get_rect()
-#rect3.center = screen.get_rect().center
 
 while not done:
     screen.fill((255, 255, 255))
     screen.blit(clock_image, rect1)
-    #screen.blit(sec_hand_image, rect2)
-    #screen.blit(min_hand_image, rect3)
+   
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
